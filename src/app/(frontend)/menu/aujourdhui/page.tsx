@@ -138,12 +138,13 @@ function MenuEnPause() {
 
 // Super karaoké du 20/11/2026 : un lien vers la liste des chansons, ce soir seulement (Cédric, 20/11 18 h 29 : « accessible par
 // ce code QR pour ce soir »). Visible du 20/11 12 h au 21/11 5 h (Montréal) ; la page /menu/aujourdhui/karaoke reste en place.
+// 18/12/2026 : Méga super karaoké des Fêtes, même lien, du 18/12 12 h au 19/12 5 h (Cédric 15/12, via Héphaïstos).
 function BanniereKaraoke() {
   const maintenant = Date.now()
-  if (maintenant < new Date('2026-11-20T12:00:00-05:00').getTime() || maintenant > new Date('2026-11-21T05:00:00-05:00').getTime()) return null
+  if (maintenant < new Date('2026-12-18T12:00:00-05:00').getTime() || maintenant > new Date('2026-12-19T05:00:00-05:00').getTime()) return null
   return (
     <Link href="/karaoke" className={s.puce} style={{ display: 'flex', justifyContent: 'center', margin: '4px 0 14px', fontSize: '1.1rem', fontWeight: 700, border: '2px solid var(--color-brand, #f7d135)' }}>
-      🎤 Ce soir : la liste des chansons du karaoké
+      🎄 Ce soir : la liste des chansons du karaoké des Fêtes
     </Link>
   )
 }

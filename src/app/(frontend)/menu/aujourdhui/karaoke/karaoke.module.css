@@ -8,3 +8,6 @@
 .champ::placeholder { color: var(--color-accent, #cdc49d); opacity: 0.8; }
 .liste { list-style: none; margin: 0; padding: 0; }
 .chanson { padding: 11px 2px; font-size: 1.05rem; line-height: 1.35; border-bottom: 1px solid rgba(241, 239, 228, 0.12); }
+.noel { font-weight: 700; color: var(--color-white, #f1efe4); }
+.bouton { margin-top: 8px; min-height: 44px; padding: 8px 14px; font-size: 0.95rem; font-family: inherit; color: #f1efe4; background: rgba(176, 30, 40, 0.35); border: 1px solid rgba(217, 64, 64, 0.7); border-radius: 22px; }
+.actif { background: #1f6b3a; border-color: #3fa564; }
