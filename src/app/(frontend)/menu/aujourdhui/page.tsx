@@ -40,7 +40,8 @@ function sectionsBieres(menu: { prix_bieres?: MenuVivantPrix }): Section[] {
   return [
     { titre: MENU_BIERES.fut.titre, sous_titre: '+18 ans', produits: fut },
     { titre: MENU_BIERES.canette.titre, sous_titre: '+18 ans', produits: canette },
-    { titre: MENU_BIERES.sansAlcool.titre, produits: sansAlcool },
+    sansAlcool.length ? { titre: MENU_BIERES.sansAlcool.titre, produits: sansAlcool }
+      : { titre: MENU_BIERES.sansAlcool.titre, sous_titre: 'Demande-nous celles du moment.' },
   ]
 }
 type MenuVivantPrix = NonNullable<import('@/frontend/lib/menu-vivant').MenuVivant['prix_bieres']>
