@@ -2,8 +2,9 @@ import React from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 
-import { casse, dateFr, getMenuVivant, getPotageDuJour, prixFr, type Produit, type Section } from '@/frontend/lib/menu-vivant'
+import { casse, dateFr, getMenuVivant, getPotageDuJour, prixFr, trouverPrixBiere as trouver, type Produit, type Section } from '@/frontend/lib/menu-vivant'
 import s from './menu-vivant.module.css'
+import { MENU_BIERES } from '@/frontend/data/menu-texte'
 
 // Projet « Menu vivant par QR » (idée de Sébastien, GO Cédric 29/09/2026).
 // Le MENU PAPIER, lisible au téléphone, dont les prix suivent la caisse.
@@ -15,6 +16,40 @@ export const metadata: Metadata = {
   title: 'Le menu du jour — La Brassée',
   description: 'Le menu de La Brassée, à jour avec la caisse. Les prix incluent les taxes.',
   robots: { index: false, follow: false },
+}
+
+// ── BIÈRES : UNE SEULE LISTE (18/12/2026, Héphaïstos) ────────────────────────────────────────────
+// Cédric, 18/12 14h17 (par Hermès) : « tout le menu est de la responsabilité d'apollon sauf la mecanique ».
+// La liste des fûts et des canettes est celle d'Apollon (MENU_BIERES, data/menu-texte.js), la même que
+// « le menu en toutes lettres » ; les prix viennent de la caisse (menu_vivant.prix_bieres, lus chaque matin).
+// Une bière sans prix trouvé en caisse s'affiche sans prix (jamais un prix inventé).
+type ItemBiere = { nom: string; detail?: string }
+function sectionsBieres(menu: { prix_bieres?: MenuVivantPrix }): Section[] {
+  const pb = menu.prix_bieres
+  const fut: Produit[] = (MENU_BIERES.fut.items as ItemBiere[]).map((b) => {
+    const p = trouver(pb?.fut, b.nom)
+    const formats = [p?.verre ? { libelle: 'Verre', ttc: p.verre } : null, p?.pinte ? { libelle: 'Pinte', ttc: p.pinte } : null]
+      .filter(Boolean) as { libelle: string; ttc: number }[]
+    return { nom: b.nom, detail: b.detail, ...(formats.length ? { formats } : {}) }
+  })
+  const canette: Produit[] = (MENU_BIERES.canette.items as ItemBiere[]).map((b) => {
+    const p = trouver(pb?.canette, b.nom)
+    return { nom: b.nom, detail: b.detail, ...(p ? { prix: [p.prix] } : {}) }
+  })
+  const sansAlcool: Produit[] = (MENU_BIERES.sansAlcool.items as ItemBiere[]).map((b) => ({ nom: b.nom, detail: b.detail }))
+  return [
+    { titre: MENU_BIERES.fut.titre, sous_titre: '+18 ans', produits: fut },
+    { titre: MENU_BIERES.canette.titre, sous_titre: '+18 ans', produits: canette },
+    { titre: MENU_BIERES.sansAlcool.titre, produits: sansAlcool },
+  ]
+}
+type MenuVivantPrix = NonNullable<import('@/frontend/lib/menu-vivant').MenuVivant['prix_bieres']>
+const estSectionBiere = (t?: string) => !!t && /(en f[uû]t|en canette)/i.test(t)
+// Les sections « fût » et « canette » du papier sont remplacées, à la place de la première, par la liste d'Apollon.
+function avecBieres(sections: Section[], menu: { prix_bieres?: MenuVivantPrix }): Section[] {
+  const i = sections.findIndex((x) => estSectionBiere(x.titre))
+  if (i < 0) return sections
+  return [...sections.slice(0, i), ...sectionsBieres(menu), ...sections.slice(i).filter((x) => !estSectionBiere(x.titre))]
 }
 
 function LigneProduit({ p }: { p: Produit }) {
@@ -204,7 +239,7 @@ export default async function MenuAujourdhuiPage() {
         <section key={p.id} id={p.id} className={s.section} aria-labelledby={`t-${p.id}`}>
           <h2 id={`t-${p.id}`} className={s.sectionTitre}>{casse(p.titre)}</h2>
           {p.sous_titre && <p className={s.note}>{p.sous_titre}</p>}
-          {p.sections.map((sec, i) => <BlocSection key={i} sec={sec} />)}
+          {avecBieres(p.sections, menu).map((sec, i) => <BlocSection key={i} sec={sec} />)}
         </section>
       ))}
 

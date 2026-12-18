@@ -45,6 +45,11 @@ export type MenuVivant = {
   /** Table de correspondance nom_normalisé → {id Koomi, statut, nom original}. */
   correspondances_koomi?: Record<string, CorrespondanceKoomi>
   controle?: Controle
+  /** 18/12/2026 : prix TTC des bières lus dans la caisse, par nom normalisé (menu_vivant.py prix_bieres). */
+  prix_bieres?: {
+    fut: Record<string, { nom: string; verre?: number; pinte?: number }>
+    canette: Record<string, { nom: string; prix: number }>
+  }
 }
 
 export async function getMenuVivant(): Promise<MenuVivant | null> {
@@ -108,4 +113,21 @@ export function casse(s?: string): string {
   if (s !== s.toUpperCase()) return s
   const bas = s.toLocaleLowerCase('fr-CA')
   return bas.charAt(0).toLocaleUpperCase('fr-CA') + bas.slice(1)
+}
+
+// ── PRIX DES BIÈRES (18/12/2026, Héphaïstos) ──────────────────────────────────────────────────────
+// Flux : getMenuVivant().prix_bieres = { fut: {nom normalisé → {nom, verre?, pinte?}}, canette: {… → {nom, prix}} },
+// prix TTC lus dans la caisse chaque matin à 05h45 (menu_vivant.py). Pour une bière de MENU_BIERES :
+//   trouverPrixBiere(menu.prix_bieres?.fut, 'Brume du jour')  → { nom, verre: 8.5, pinte: 11.5 } ou undefined
+// undefined = la caisse ne l'a pas (encore) : on n'affiche pas de prix, on n'en invente jamais.
+export function normNomBiere(x: string): string {
+  return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^l /, '')
+}
+export function trouverPrixBiere<T>(table: Record<string, T> | undefined, nom: string): T | undefined {
+  if (!table) return undefined
+  const k = normNomBiere(nom)
+  const cles = Object.keys(table)
+  const c = cles.find((x) => normNomBiere(x) === k) ?? cles.find((x) => { const n = normNomBiere(x); return n.startsWith(k) || k.startsWith(n) })
+  return c ? table[c] : undefined
 }
