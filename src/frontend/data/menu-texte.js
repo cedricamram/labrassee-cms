@@ -149,7 +149,7 @@ export const MENU_BIERES = {
       { nom: 'Rousse allemande', detail: 'Altbier — Beauregard' },
       { nom: 'Porter baltique', detail: 'Beauregard' },
       { nom: 'Brume de jour', detail: 'India Pilsner — Gaspard' },
-      { nom: 'Rosé à l’hibiscus', detail: 'Gaspard' },
+      { nom: 'Après la rosée', detail: 'Rosé à l’hibiscus — Gaspard' },
     ],
   },
   canette: {
