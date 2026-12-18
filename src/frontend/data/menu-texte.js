@@ -137,11 +137,11 @@ export const MENU_BOISSONS_CHAUDES = {
 // Bières : source = la liste dictée par Cédric le 17/12/2026 (17h33-17h34), à tenir à jour à chaque
 // changement de fût ou de canette (Cédric, 18/12 14h12-14h16 : « ca doit etre mis a jour aujourdhui »).
 // Aucun prix ici : ceux de la caisse font loi, ils ne se copient pas dans ce fichier.
-// 18/12 14h25 : « Bella Vista » (absente de la caisse) et les sans alcool de la dictée (noms absents de la caisse) retirés
+// 18/12 16h40 : Plutus a lu la caisse en direct (actif et visible) : Bella Vista (Pilsner italienne) est active, les 6 sans alcool aussi. Historique : « Bella Vista » (absente de la caisse) et les sans alcool de la dictée (noms absents de la caisse) retirés
 // jusqu'à vérification sur les bouteilles ; « Noir corsé » = « Espresso corsé » (Wiltor), nom de la caisse.
 export const MENU_BIERES = {
   titre: 'Bières',
-  chapeau: 'Six fûts, trois canettes et des bières sans alcool. La liste change : demande-nous ce qui coule aujourd’hui.',
+  chapeau: 'Six fûts, quatre canettes et des bières sans alcool. La liste change : demande-nous ce qui coule aujourd’hui.',
   fut: {
     titre: 'En fût',
     items: [
@@ -157,13 +157,21 @@ export const MENU_BIERES = {
     titre: 'En canette',
     items: [
       { nom: 'Fusion', detail: 'India Pale Lager — Beauregard' },
+      { nom: 'Bella Vista', detail: 'Pilsner italienne — Beauregard' },
       { nom: 'Épine dorée', detail: 'Beauregard' },
       { nom: 'Espresso corsé', detail: 'Wiltor' },
     ],
   },
   sansAlcool: {
     titre: 'Sans alcool',
-    note: 'Quelques bières sans alcool au frigo : demande-nous celles du moment.',
-    items: [],
+    note: 'La sélection change : demande-nous celles du moment.',
+    items: [
+      { nom: 'Session IPA', detail: 'Sober Carpenter' },
+      { nom: 'Pilsner', detail: 'Sober Carpenter' },
+      { nom: 'Pale Ale', detail: 'Big Spruce' },
+      { nom: 'Stout à l’avoine', detail: 'Big Spruce' },
+      { nom: 'Blonde', detail: 'Le Castor' },
+      { nom: 'Sûre aux framboises', detail: 'Shelton' },
+    ],
   },
 }
