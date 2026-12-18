@@ -468,8 +468,9 @@ const MenuTexte = ({ prixBieres = {} }) => {
         </Carte>
 
         <Pied>
-          Le menu papier fait foi. Si quelque chose diffère, c&apos;est lui qui
-          a raison — viens nous le dire, on corrigera.
+          Les bières changent plus vite que le papier : leur liste et leurs prix
+          sont ceux de la caisse. Pour le reste, le menu papier fait foi. Si
+          quelque chose diffère, viens nous le dire, on corrigera.
         </Pied>
         </Colonnes>
       </Repli>
