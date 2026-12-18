@@ -36,7 +36,11 @@ function sectionsBieres(menu: { prix_bieres?: MenuVivantPrix }): Section[] {
     const p = trouver(pb?.canette, b.nom)
     return { nom: b.nom, detail: b.detail, ...(p ? { prix: [p.prix] } : {}) }
   })
-  const sansAlcool: Produit[] = (MENU_BIERES.sansAlcool.items as ItemBiere[]).map((b) => ({ nom: b.nom, detail: b.detail }))
+  // Sans alcool (18/12 17h, demande d'Apollon) : la brasserie est dans « detail » ; la caisse écrit « Brasserie Nom ».
+  const sansAlcool: Produit[] = (MENU_BIERES.sansAlcool.items as ItemBiere[]).map((b) => {
+    const p = trouver(pb?.sansalcool, `${b.detail ?? ''} ${b.nom}`)
+    return { nom: b.nom, detail: b.detail, ...(p ? { prix: [p.prix] } : {}) }
+  })
   return [
     { titre: MENU_BIERES.fut.titre, sous_titre: '+18 ans', produits: fut },
     { titre: MENU_BIERES.canette.titre, sous_titre: '+18 ans', produits: canette },

@@ -49,6 +49,8 @@ export type MenuVivant = {
   prix_bieres?: {
     fut: Record<string, { nom: string; verre?: number; pinte?: number }>
     canette: Record<string, { nom: string; prix: number }>
+    /** 18/12 17h : les canettes « 0% … » de la caisse, sans le préfixe (demande d'Apollon). */
+    sansalcool?: Record<string, { nom: string; prix: number }>
   }
 }
 
@@ -129,5 +131,23 @@ export function trouverPrixBiere<T>(table: Record<string, T> | undefined, nom: s
   const k = normNomBiere(nom)
   const cles = Object.keys(table)
   const c = cles.find((x) => normNomBiere(x) === k) ?? cles.find((x) => { const n = normNomBiere(x); return n.startsWith(k) || k.startsWith(n) })
+    ?? parMots(cles, k)
   return c ? table[c] : undefined
+}
+// Dernier recours (18/12 17h) : tous les mots du nom le plus court se retrouvent dans l'autre, petits mots
+// exclus, au moins deux mots (« Shelton Sûre aux framboises » = « Shelton Sure framboises » de la caisse).
+// Un seul mot ne suffit jamais : « Blonde » ne prend pas le prix d'une autre blonde.
+const PETITS_MOTS = new Set(['a', 'au', 'aux', 'l', 'le', 'la', 'les', 'de', 'du', 'des', 'd', 'et', 'en'])
+function parMots(cles: string[], k: string): string | undefined {
+  const mots = (x: string) => new Set(x.split(' ').filter((m) => m && !PETITS_MOTS.has(m)))
+  const a = mots(k)
+  let meilleure: string | undefined
+  let score = 0
+  for (const x of cles) {
+    const b = mots(normNomBiere(x))
+    const [petit, grand] = a.size <= b.size ? [a, b] : [b, a]
+    if (petit.size < 2 || ![...petit].every((m) => grand.has(m))) continue
+    if (petit.size > score) { score = petit.size; meilleure = x }
+  }
+  return meilleure
 }
