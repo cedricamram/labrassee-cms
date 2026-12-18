@@ -22,11 +22,11 @@ export default async function MenuPage() {
   const prixBieres: Record<string, string> = {}
   for (const i of MENU_BIERES.fut.items) {
     const p = trouverPrixBiere(vivant?.prix_bieres?.fut, i.nom)
-    if (p?.verre && p?.pinte) prixBieres[i.nom] = `${prixFr(p.verre)} · ${prixFr(p.pinte)}`
+    if (p?.verre && p?.pinte) prixBieres[`fut:${i.nom}`] = `${prixFr(p.verre)} · ${prixFr(p.pinte)}`
   }
   for (const i of MENU_BIERES.canette.items) {
     const p = trouverPrixBiere(vivant?.prix_bieres?.canette, i.nom)
-    if (p?.prix) prixBieres[i.nom] = prixFr(p.prix)
+    if (p?.prix) prixBieres[`canette:${i.nom}`] = prixFr(p.prix)
   }
   return <Menu prixBieres={prixBieres} />
 }

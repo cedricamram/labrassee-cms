@@ -452,13 +452,13 @@ const MenuTexte = ({ prixBieres = {} }) => {
           <React.Fragment key={f.titre}>
             <Famille>{f.titre}</Famille>
             {f.note ? <Note>{f.note}</Note> : null}
-            {f === MENU_BIERES.fut && f.items.some((i) => prixBieres[i.nom]) ? (
+            {f === MENU_BIERES.fut && f.items.some((i) => prixBieres[`fut:${i.nom}`]) ? (
               <Note>Verre · pinte. Les prix incluent les taxes.</Note>
             ) : null}
             {f.items.length ? (
               <Liste>
                 {f.items.map((i) => (
-                  <Item key={i.nom} {...i} prix={prixBieres[i.nom]} />
+                  <Item key={i.nom} {...i} prix={prixBieres[`${f === MENU_BIERES.fut ? 'fut' : f === MENU_BIERES.canette ? 'canette' : 'autre'}:${i.nom}`]} />
                 ))}
               </Liste>
             ) : null}
