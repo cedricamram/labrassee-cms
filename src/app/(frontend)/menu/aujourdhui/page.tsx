@@ -45,7 +45,8 @@ function sectionsBieres(menu: { prix_bieres?: MenuVivantPrix }): Section[] {
   ]
 }
 type MenuVivantPrix = NonNullable<import('@/frontend/lib/menu-vivant').MenuVivant['prix_bieres']>
-const estSectionBiere = (t?: string) => !!t && /(en f[uû]t|en canette)/i.test(t)
+// Seules les sections bière du papier : « T'as quoi en fût ? » et « En canette ? » (pas « À emporter, en canette ? » des boissons froides).
+const estSectionBiere = (t?: string) => !!t && /^(t.as quoi en f[uû]t|en canette)\s*\??$/i.test(t.trim())
 // Les sections « fût » et « canette » du papier sont remplacées, à la place de la première, par la liste d'Apollon.
 function avecBieres(sections: Section[], menu: { prix_bieres?: MenuVivantPrix }): Section[] {
   const i = sections.findIndex((x) => estSectionBiere(x.titre))
