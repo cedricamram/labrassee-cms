@@ -28,5 +28,9 @@ export default async function MenuPage() {
     const p = trouverPrixBiere(vivant?.prix_bieres?.canette, i.nom)
     if (p?.prix) prixBieres[`canette:${i.nom}`] = prixFr(p.prix)
   }
+  for (const i of MENU_BIERES.sansAlcool.items) {
+    const p = trouverPrixBiere(vivant?.prix_bieres?.sansalcool, `${i.detail} ${i.nom}`)
+    if (p?.prix) prixBieres[`autre:${i.nom}`] = prixFr(p.prix)
+  }
   return <Menu prixBieres={prixBieres} />
 }
