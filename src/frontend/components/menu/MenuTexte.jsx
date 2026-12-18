@@ -67,7 +67,7 @@ const Poignee = styled.summary`
 
 const Colonnes = styled.div`
   column-count: 2;
-  column-gap: 54px;
+  column-gap: 22px;
   margin-top: 12px;
 
   > * {
@@ -79,89 +79,184 @@ const Colonnes = styled.div`
   }
 `
 
+// Une « page » du menu papier : papier crème, lignes en filigrane, bandeau
+// « taxes incluses », la couleur de la page (relevée sur les images du menu,
+// Cédric 18/12/2026 : « retrouver les repères visuels du menu en image »).
+const Carte = styled.section`
+  --c: ${(p) => p.$couleur};
+  margin: 0 0 18px;
+  border-radius: 18px;
+  overflow: hidden;
+  color: #2b1d12;
+  padding: 0 0 10px;
+  background-color: #f4efe3;
+  background-image:
+    repeating-radial-gradient(circle at 18% 6%, transparent 0 13px, color-mix(in srgb, var(--c) 9%, transparent) 13px 15px),
+    repeating-radial-gradient(circle at 92% 60%, transparent 0 17px, color-mix(in srgb, var(--c) 8%, transparent) 17px 19px);
+`
+
+const Entete = styled.header`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+  border-bottom: 3px solid var(--c);
+`
+
 const Partie = styled.h3`
   font-family: var(--font-din-condensed);
-  font-size: 23px;
-  color: var(--color-white);
+  font-size: 30px;
+  line-height: 1;
+  color: #2b1d12;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  margin: 34px 0 4px;
+  margin: 0;
+`
+
+const Taxes = styled.span`
+  font-family: var(--font-din-condensed);
+  font-size: 11px;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #2b1d12;
+  background: var(--color-brand);
+  padding: 5px 8px;
+  border-radius: 5px;
+  transform: rotate(3deg);
+  flex: 0 0 auto;
 `
 
 const Famille = styled.h4`
-  font-family: var(--font-din-condensed);
-  font-size: 19px;
-  color: var(--color-brand);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin: 32px 0 0;
+  display: inline-block;
+  margin: 12px 0 4px 14px;
+  background: var(--c);
+  color: #fff;
+  font-family: var(--font-acumin);
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 7px 13px;
+  border-radius: 999px;
+  transform: rotate(-1deg);
 `
 
 const Note = styled.p`
   font-family: var(--font-acumin);
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--color-accent);
-  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #5a4a3a;
+  margin: 5px 16px 0;
 `
 
 const Liste = styled.ul`
   list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-  border-top: 1px solid rgba(205, 196, 157, 0.2);
+  margin: 4px 10px 2px;
+  padding: 0 12px;
+  background: rgba(255, 253, 248, 0.78);
+  border: 1px solid color-mix(in srgb, var(--c) 28%, #e4d9bd);
+  border-radius: 12px;
 `
 
 const Ligne = styled.li`
   display: flex;
   align-items: baseline;
-  gap: 14px;
-  padding: 14px 2px;
-  border-bottom: 1px solid rgba(205, 196, 157, 0.2);
+  gap: 6px;
+  padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--c) 14%, transparent);
+
+  &:last-child {
+    border-bottom: 0;
+  }
 `
 
 const Nom = styled.span`
   font-family: var(--font-acumin);
-  font-size: 16.5px;
-  color: var(--color-white);
+  font-weight: 700;
+  font-size: 15.5px;
+  line-height: 1.25;
+  color: #2b1d12;
   flex: 0 1 auto;
+  overflow-wrap: anywhere;
 `
 
 const Etiquette = styled.em`
   font-style: normal;
   font-family: var(--font-acumin);
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-dark);
-  background: var(--color-brand);
-  border-radius: 3px;
+  color: #fff;
+  background: var(--c);
+  border-radius: 999px;
   padding: 2px 7px;
-  margin-left: 9px;
+  margin-left: 6px;
   white-space: nowrap;
+  vertical-align: 1px;
 `
 
 const Detail = styled.span`
-  display: block;
   font-family: var(--font-acumin);
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--color-accent);
-  margin-top: 3px;
+  font-weight: 400;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: #6a5a48;
+  margin-left: 6px;
 `
 
 const Pointilles = styled.span`
-  flex: 1 1 auto;
-  border-bottom: 1px dotted rgba(205, 196, 157, 0.38);
-  transform: translateY(-4px);
-  min-width: 18px;
+  flex: 1 1 14px;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--c) 50%, #b9a98a);
+  transform: translateY(-3px);
+  min-width: 14px;
 `
 
 const Prix = styled.span`
-  font-family: var(--font-din-condensed);
-  font-size: 20px;
-  color: var(--color-brand);
+  font-family: var(--font-acumin);
+  font-weight: 800;
+  font-size: 15.5px;
+  color: #2b1d12;
   white-space: nowrap;
+`
+
+// Plats du jour : un jour par bloc, une ligne viande, une ligne végé, prix au bout.
+const Jour = styled.li`
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--c) 14%, transparent);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+`
+
+const NomJour = styled.span`
+  display: block;
+  font-family: var(--font-din-condensed);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c);
+  margin-bottom: 2px;
+`
+
+const Rang = styled.div`
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 1px 0;
+`
+
+const NomRang = styled.span`
+  font-family: var(--font-acumin);
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.25;
+  color: #2b1d12;
+  flex: 0 1 auto;
 `
 
 const Renvoi = styled.p`
@@ -194,10 +289,32 @@ const Item = ({ nom, tag, detail, compo, prix }) => (
       {tag ? <Etiquette>{tag}</Etiquette> : null}
       {compo || detail ? <Detail>{compo || detail}</Detail> : null}
     </Nom>
-    <Pointilles aria-hidden="true" />
+    {prix ? <Pointilles aria-hidden="true" /> : null}
     {prix ? <Prix>{prix}</Prix> : null}
   </Ligne>
 )
+
+/** Sépare « Risotto Viande (SG) 15,00 $ » en nom + prix (le prix est la fin de la phrase). */
+const separerPrix = (texte) => {
+  const m = texte.match(/\s(\d+,\d{2} \$)$/)
+  return m ? { nom: texte.slice(0, m.index), prix: m[1] } : { nom: texte, prix: '' }
+}
+
+const Rangee = ({ texte, tag }) => {
+  const { nom, prix } = separerPrix(texte)
+  const [titre, ...reste] = nom.split(' — ')
+  return (
+    <Rang>
+      <NomRang>
+        {tag ? <Etiquette style={{ marginLeft: 0, marginRight: 6 }}>{tag}</Etiquette> : null}
+        {titre}
+        {reste.length ? <Detail>{reste.join(' — ')}</Detail> : null}
+      </NomRang>
+      {prix ? <Pointilles aria-hidden="true" /> : null}
+      {prix ? <Prix>{prix}</Prix> : null}
+    </Rang>
+  )
+}
 
 const MenuTexte = () => {
   const bc = MENU_BOISSONS_CHAUDES
@@ -221,7 +338,11 @@ const MenuTexte = () => {
       <Repli ref={repli}>
         <Poignee>Le menu en toutes lettres</Poignee>
         <Colonnes>
-        <Partie>{bc.titre}</Partie>
+        <Carte $couleur="#785424">
+        <Entete>
+          <Partie>{bc.titre}</Partie>
+          <Taxes>Taxes<br />incluses</Taxes>
+        </Entete>
         <Note>{bc.chapeau}</Note>
 
         <Famille>{bc.cafes.titre}</Famille>
@@ -263,7 +384,13 @@ const MenuTexte = () => {
           ))}
         </Liste>
 
-        <Partie>{MENU_SALE.titre}</Partie>
+        </Carte>
+
+        <Carte $couleur="#3c7824">
+        <Entete>
+          <Partie>{MENU_SALE.titre}</Partie>
+          <Taxes>Taxes<br />incluses</Taxes>
+        </Entete>
         <Note>{MENU_SALE.chapeau}</Note>
 
         <Famille>{platsDuJour.titre}</Famille>
@@ -271,15 +398,11 @@ const MenuTexte = () => {
         <Note>{platsDuJour.accompagnement}</Note>
         <Liste>
           {platsDuJour.jours.map((j) => (
-            <Ligne key={j.jour}>
-              <Nom>
-                {j.jour}
-                <Detail>
-                  {j.viande}
-                  {j.vege ? ` — Végé : ${j.vege}` : ''}
-                </Detail>
-              </Nom>
-            </Ligne>
+            <Jour key={j.jour}>
+              <NomJour>{j.jour}</NomJour>
+              <Rangee texte={j.viande} />
+              {j.vege ? <Rangee texte={j.vege} tag="Végé" /> : null}
+            </Jour>
           ))}
         </Liste>
 
@@ -315,6 +438,8 @@ const MenuTexte = () => {
             <Item key={i.nom} {...i} />
           ))}
         </Liste>
+
+        </Carte>
 
         <Pied>
           Le menu papier fait foi. Si quelque chose diffère, c&apos;est lui qui
