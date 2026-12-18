@@ -317,7 +317,7 @@ const Rangee = ({ texte, tag }) => {
   )
 }
 
-const MenuTexte = () => {
+const MenuTexte = ({ prixBieres = {} }) => {
   const bc = MENU_BOISSONS_CHAUDES
   const platsDuJour = MENU_SALE.sections[0]
 
@@ -452,10 +452,13 @@ const MenuTexte = () => {
           <React.Fragment key={f.titre}>
             <Famille>{f.titre}</Famille>
             {f.note ? <Note>{f.note}</Note> : null}
+            {f === MENU_BIERES.fut && f.items.some((i) => prixBieres[i.nom]) ? (
+              <Note>Verre · pinte. Les prix incluent les taxes.</Note>
+            ) : null}
             {f.items.length ? (
               <Liste>
                 {f.items.map((i) => (
-                  <Item key={i.nom} {...i} />
+                  <Item key={i.nom} {...i} prix={prixBieres[i.nom]} />
                 ))}
               </Liste>
             ) : null}

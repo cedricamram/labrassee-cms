@@ -60,7 +60,7 @@ const MenuEnPause = () => (
   </section>
 )
 
-const Menu = () => {
+const Menu = ({ prixBieres = {} }) => {
   if (MENU_EN_LIGNE_SUSPENDU) {
     return (
       <div style={{ width: '100%', background: 'var(--color-dark)' }}>
@@ -71,7 +71,7 @@ const Menu = () => {
   return (
     <div style={{ width: '100%', background: 'var(--color-dark)' }}>
       <MenuFlipbook />
-      <MenuTexte />
+      <MenuTexte prixBieres={prixBieres} />
     </div>
   )
 }
