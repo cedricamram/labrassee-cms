@@ -261,13 +261,14 @@ const NomRang = styled.span`
 
 const Renvoi = styled.p`
   font-family: var(--font-acumin);
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--color-accent);
-  margin: 26px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #5a4a3a;
+  margin: 12px 16px 0;
 
   a {
-    color: var(--color-brand);
+    color: var(--c);
+    font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
