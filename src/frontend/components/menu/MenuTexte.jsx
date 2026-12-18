@@ -451,11 +451,14 @@ const MenuTexte = () => {
         {[MENU_BIERES.fut, MENU_BIERES.canette, MENU_BIERES.sansAlcool].map((f) => (
           <React.Fragment key={f.titre}>
             <Famille>{f.titre}</Famille>
-            <Liste>
-              {f.items.map((i) => (
-                <Item key={i.nom} {...i} />
-              ))}
-            </Liste>
+            {f.note ? <Note>{f.note}</Note> : null}
+            {f.items.length ? (
+              <Liste>
+                {f.items.map((i) => (
+                  <Item key={i.nom} {...i} />
+                ))}
+              </Liste>
+            ) : null}
           </React.Fragment>
         ))}
 

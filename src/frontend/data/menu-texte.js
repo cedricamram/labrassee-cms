@@ -137,10 +137,11 @@ export const MENU_BOISSONS_CHAUDES = {
 // Bières : source = la liste dictée par Cédric le 17/12/2026 (17h33-17h34), à tenir à jour à chaque
 // changement de fût ou de canette (Cédric, 18/12 14h12-14h16 : « ca doit etre mis a jour aujourdhui »).
 // Aucun prix ici : ceux de la caisse font loi, ils ne se copient pas dans ce fichier.
-// Noms brouillés dans la dictée (deux sans alcool) : volontairement absents jusqu'à vérification.
+// 18/12 14h25 : « Bella Vista » (absente de la caisse) et les sans alcool de la dictée (noms absents de la caisse) retirés
+// jusqu'à vérification sur les bouteilles ; « Noir corsé » = « Espresso corsé » (Wiltor), nom de la caisse.
 export const MENU_BIERES = {
   titre: 'Bières',
-  chapeau: 'Six fûts, quatre canettes et des bières sans alcool. La liste change : demande-nous ce qui coule aujourd’hui.',
+  chapeau: 'Six fûts, trois canettes et des bières sans alcool. La liste change : demande-nous ce qui coule aujourd’hui.',
   fut: {
     titre: 'En fût',
     items: [
@@ -149,25 +150,20 @@ export const MENU_BIERES = {
       { nom: 'Rousse allemande', detail: 'Altbier — Beauregard' },
       { nom: 'Porter baltique', detail: 'Beauregard' },
       { nom: 'Brume du jour', detail: 'India Pilsner — Gaspard' },
-      { nom: 'Après la rosée', detail: 'Rosé à l’hibiscus — Gaspard' },
+      { nom: 'Après la rosée', detail: 'À l’hibiscus — Gaspard' },
     ],
   },
   canette: {
     titre: 'En canette',
     items: [
-      { nom: 'Fusion', detail: 'Beauregard' },
-      { nom: 'Bella Vista', detail: 'Beauregard' },
+      { nom: 'Fusion', detail: 'India Pale Lager — Beauregard' },
       { nom: 'Épine dorée', detail: 'Beauregard' },
-      { nom: 'Noir corsé', detail: 'Beauregard' },
+      { nom: 'Espresso corsé', detail: 'Wiltor' },
     ],
   },
   sansAlcool: {
     titre: 'Sans alcool',
-    items: [
-      { nom: 'Blonde pilsner biologique', detail: 'Sober Carpenter' },
-      { nom: 'Session IPA biologique', detail: 'Sober Carpenter' },
-      { nom: 'Stout à l’avoine biologique', detail: 'Big Spruce Brewing' },
-      { nom: 'Blonde houblonnée Rio biologique', detail: 'Le Castor' },
-    ],
+    note: 'Quelques bières sans alcool au frigo : demande-nous celles du moment.',
+    items: [],
   },
 }
