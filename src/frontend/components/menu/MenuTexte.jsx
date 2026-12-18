@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import styled from 'styled-components'
 
-import { MENU_SALE, MENU_BOISSONS_CHAUDES } from '../../data/menu-texte'
+import { MENU_SALE, MENU_BOISSONS_CHAUDES, MENU_BIERES } from '../../data/menu-texte'
 
 // Menu en TEXTE, sous le feuilletage d'images (option A validée par Cédric
 // le 13/08/2026 : « on garde le feuilletage, on ajoute le texte dessous »).
@@ -439,6 +439,25 @@ const MenuTexte = () => {
             <Item key={i.nom} {...i} />
           ))}
         </Liste>
+
+        </Carte>
+
+        <Carte $couleur="#78489c">
+        <Entete>
+          <Partie>{MENU_BIERES.titre}</Partie>
+        </Entete>
+        <Note>{MENU_BIERES.chapeau}</Note>
+
+        {[MENU_BIERES.fut, MENU_BIERES.canette, MENU_BIERES.sansAlcool].map((f) => (
+          <React.Fragment key={f.titre}>
+            <Famille>{f.titre}</Famille>
+            <Liste>
+              {f.items.map((i) => (
+                <Item key={i.nom} {...i} />
+              ))}
+            </Liste>
+          </React.Fragment>
+        ))}
 
         </Carte>
 

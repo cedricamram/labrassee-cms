@@ -133,3 +133,41 @@ export const MENU_BOISSONS_CHAUDES = {
     ],
   },
 }
+
+// Bières : source = la liste dictée par Cédric le 17/12/2026 (17h33-17h34), à tenir à jour à chaque
+// changement de fût ou de canette (Cédric, 18/12 14h12-14h16 : « ca doit etre mis a jour aujourdhui »).
+// Aucun prix ici : ceux de la caisse font loi, ils ne se copient pas dans ce fichier.
+// Noms brouillés dans la dictée (deux sans alcool) : volontairement absents jusqu'à vérification.
+export const MENU_BIERES = {
+  titre: 'Bières',
+  chapeau: 'Six fûts, quatre canettes et des bières sans alcool. La liste change : demande-nous ce qui coule aujourd’hui.',
+  fut: {
+    titre: 'En fût',
+    items: [
+      { nom: 'Stout à l’avoine', detail: 'À l’azote — Beauregard' },
+      { nom: 'J’aime ta blonde', detail: 'Blonde — Beauregard' },
+      { nom: 'Rousse allemande', detail: 'Altbier — Beauregard' },
+      { nom: 'Porter baltique', detail: 'Beauregard' },
+      { nom: 'Brume de jour', detail: 'India Pilsner — Gaspard' },
+      { nom: 'Rosé à l’hibiscus', detail: 'Gaspard' },
+    ],
+  },
+  canette: {
+    titre: 'En canette',
+    items: [
+      { nom: 'Fusion', detail: 'Beauregard' },
+      { nom: 'Bella Vista', detail: 'Beauregard' },
+      { nom: 'Épine dorée', detail: 'Beauregard' },
+      { nom: 'Noir corsé', detail: 'Beauregard' },
+    ],
+  },
+  sansAlcool: {
+    titre: 'Sans alcool',
+    items: [
+      { nom: 'Blonde pilsner biologique', detail: 'Sober Carpenter' },
+      { nom: 'Session IPA biologique', detail: 'Sober Carpenter' },
+      { nom: 'Stout à l’avoine biologique', detail: 'Big Spruce Brewing' },
+      { nom: 'Blonde houblonnée Rio biologique', detail: 'Le Castor' },
+    ],
+  },
+}
