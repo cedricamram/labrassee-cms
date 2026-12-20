@@ -145,6 +145,30 @@ const TimeDivider = styled.div`
  * Le tableau dynamique est le format pivot depuis 2026-05-16 (7 jours glissants
  * à partir d'aujourd'hui, calculés selon les events programmés).
  */
+// Heures du temps des Fêtes 2026, paroles de Cédric du 15/12/2026 (11h13 à 11h18, session Hermès ; lettre à
+// Madeleine, fil « Horaire temps des fêtes »). La fonction des heures de la base ne sait pas encore dire
+// « fermé » ni « ouverture à 9 h » : cet avis la corrige à l'affichage, jusqu'au 3 janvier 2027.
+// Les fermetures des 26/12 et 2/01 ne sont pas tranchées : on ne touche qu'à l'ouverture (9 h).
+const FETES_2026 = {
+  '2026-12-23': { close: '19h00' },
+  '2026-12-24': { ferme: true },
+  '2026-12-25': { ferme: true },
+  '2026-12-26': { open: '9h00' },
+  '2026-12-30': { close: '19h00' },
+  '2026-12-31': { ferme: true },
+  '2027-01-01': { ferme: true },
+  '2027-01-02': { open: '9h00' },
+}
+const FETES_FIN = '2027-01-03'
+
+const appliquerFetes = (row) => {
+  const reg = FETES_2026[row.key]
+  if (!reg) return row
+  if (typeof row.key === 'string' && row.key >= FETES_FIN) return row
+  if (reg.ferme) return { ...row, open: 'FERMÉ', close: '', ferme: true }
+  return { ...row, open: reg.open || row.open, close: reg.close || row.close }
+}
+
 const BusinessHours = ({ businessInfo }) => {
   const source = businessInfo || fallbackBusinessInfo;
   const hoursData = Array.isArray(source.hours)
@@ -154,7 +178,7 @@ const BusinessHours = ({ businessInfo }) => {
         open: h.open,
         close: h.close,
         isToday: !!h.isToday,
-      }))
+      })).map(appliquerFetes)
     : Object.entries(source.hours).map(([day, hours]) => ({
         key: day,
         day: day.toUpperCase(),
@@ -181,8 +205,8 @@ const BusinessHours = ({ businessInfo }) => {
           <DayText>{schedule.day}</DayText>
           <TimeBlock>
             <TimeText>{schedule.open}</TimeText>
-            <TimeDivider />
-            <TimeText>{schedule.close}</TimeText>
+            {schedule.ferme ? null : <TimeDivider />}
+            {schedule.ferme ? null : <TimeText>{schedule.close}</TimeText>}
           </TimeBlock>
         </HoursRow>
       ))}
