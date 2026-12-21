@@ -175,3 +175,81 @@ export const MENU_BIERES = {
     ],
   },
 }
+
+// Côté sucré — source : le menu papier v8.5 (menu_data_v85.json, page « Côté sucré »), prix taxes incluses.
+// Ajouté le 21/12/2026 (Cédric : « tu fais pas la page des desserts »). Quand le papier change, ce bloc change.
+export const MENU_SUCRE = {
+  titre: 'Côté sucré',
+  chapeau: 'Tout ce qui est sucré est fait maison, sauf le croissant, évidemment.',
+  familles: [
+  {
+    titre: "Un petit-déj ?",
+    note: "Supplément rôtie double : +3,00 · déjeuner jusque midi.",
+    items: [
+      { nom: "La Rôtie", tag: "Nouveau", detail: "pain grillé, beurre et confiture · déjeuner jusque midi", prix: "4,50 $" },
+      { nom: "Croissant", detail: "Boulangerie Madeleine · Beurre gratuit · confiture, miel ou sirop d'érable +0,50 · Sauf le lundi et le mardi", prix: "3,75 $" },
+      { nom: "Le Petit Creux", detail: "Un américain ou une petite théière 10 oz + un muffin ou une rôtie", prix: "7,00 $" },
+    ],
+  },
+  {
+    titre: "Des muffins ?",
+    note: "Muffins maison.",
+    items: [
+      { nom: "Citron · pavot", detail: "VGN · À découvrir", prix: "4,00 $" },
+      { nom: "Carottes · amandes", detail: "VGN · SG", prix: "4,00 $" },
+      { nom: "Framboises", detail: "VGN", prix: "4,00 $" },
+      { nom: "Bleuets", detail: "VGN", prix: "4,00 $" },
+      { nom: "Double chocolat", prix: "4,00 $" },
+    ],
+  },
+  {
+    titre: "Des scones ?",
+    note: "Scones sucrés maison.",
+    items: [
+      { nom: "Framboises · chocolat 70 % · citron", prix: "4,50 $" },
+      { nom: "Abricot · chocolat blanc", prix: "4,50 $" },
+      { nom: "Canneberges · chocolat blanc", prix: "4,50 $" },
+      { nom: "Bleuets · gingembre confit", prix: "4,50 $" },
+    ],
+  },
+  {
+    titre: "Scones salés maison",
+    items: [
+      { nom: "Bacon · cheddar · ciboulette", detail: "SG", prix: "5,00 $" },
+      { nom: "Olives · cheddar · tomates séchées", prix: "5,00 $" },
+      { nom: "Jalapeños · cheddar", prix: "5,00 $" },
+    ],
+  },
+  {
+    titre: "Avec un latté ?",
+    items: [
+      { nom: "Le P'tit Déj", detail: "Un latté moyen ou un thé 20 oz + un muffin, un croissant ou une rôtie, confiture incluse.", prix: "9,00 $" },
+    ],
+  },
+  {
+    titre: "Desserts · À la cuillère",
+    items: [
+      { nom: "Décadent caramel salé", detail: "SG · servi chaud", prix: "5,00 $" },
+      { nom: "Pouding chômeur poire", detail: "servi chaud", prix: "5,50 $" },
+      { nom: "Croustade aux pommes", detail: "servie chaude", prix: "6,00 $" },
+    ],
+  },
+  {
+    titre: "Desserts · À la cuillère, servi froid",
+    items: [
+      { nom: "Mousse café", detail: "SG", prix: "5,00 $" },
+    ],
+  },
+  {
+    titre: "Desserts · Biscuits et gâteaux",
+    items: [
+      { nom: "Brownie", detail: "VGN · SG", prix: "5,00 $" },
+      { nom: "Gargantua", detail: "très très gros biscuit", prix: "5,00 $" },
+      { nom: "Clafoutis (cerise)", prix: "5,25 $" },
+      { nom: "Gâteau aux carottes", detail: "raisins · rhum · ananas", prix: "6,00 $" },
+      { nom: "Gâteau au fromage", detail: "recette basque-québécoise", prix: "7,00 $" },
+    ],
+  },
+  ],
+  legende: 'SG = préparé avec des ingrédients sans gluten · VGN = végane',
+}
